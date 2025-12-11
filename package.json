@@ -1,0 +1,64 @@
+{
+  "name": "suite-desktop",
+  "version": "0.1.0",
+  "description": "Electron wrapper for the Django + Vite + React application",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "ELECTRON_DEV=1 electron .",
+    "start": "electron .",
+    "package": "electron-builder --dir",
+    "build": "electron-builder",
+    "lint": "echo 'No lint configured'",
+    "build:frontend": "npm --prefix frontend run build",
+    "start:frontend": "npm --prefix frontend run dev -- --host 0.0.0.0 --port 5173"
+  },
+  "build": {
+    "appId": "com.example.suitedesktop",
+    "productName": "Suite Desktop",
+    "files": [
+      "electron/**/*",
+      "package.json",
+      "backend/**/*",
+      "frontend/**/*"
+    ],
+    "asarUnpack": [
+      "backend/**",
+      "frontend/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "backend/",
+        "to": "backend",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "frontend/",
+        "to": "frontend",
+        "filter": ["**/*"]
+      }
+    ],
+    "mac": {
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility"
+    }
+  },
+  "dependencies": {
+    "electron": "^28.3.3",
+    "get-port": "^7.1.0",
+    "serve-handler": "^6.1.5",
+    "tree-kill": "^1.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.12.0"
+  }
+}

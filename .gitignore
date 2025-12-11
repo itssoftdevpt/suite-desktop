@@ -1,0 +1,11 @@
+node_modules
+/dist
+/*.log
+/backend/__pycache__/
+/backend/.venv/
+/frontend/dist/
+/frontend/node_modules/
+.DS_Store
+.idea/
+*.asar
+out/
